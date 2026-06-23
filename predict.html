@@ -1,0 +1,74 @@
+{% extends "base.html" %} {% block title %}Fiyat Tahmini - HousePrice AI{%
+endblock %} {% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>🔮 Ev Fiyatı Tahmini</h1>
+    <p>Ev özelliklerini girerek tahmini fiyatı öğrenin</p>
+  </div>
+</section>
+
+<section class="predict-section">
+  <div class="container">
+    <div class="predict-grid">
+      <div class="predict-form">
+        <form method="POST">
+          {% for feature in features %}
+          <div class="form-group">
+            <label for="{{ feature }}"> {{ descriptions[feature] }} </label>
+            <input
+              type="number"
+              id="{{ feature }}"
+              name="{{ feature }}"
+              step="any"
+              value="{{ request.form.get(feature, defaults[feature]) }}"
+              required
+            />
+          </div>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fas fa-calculator"></i> Tahmin Et
+          </button>
+        </form>
+      </div>
+
+      <div class="predict-result">
+        {% if prediction is not none %}
+        <div class="result-card">
+          <div class="result-header">
+            <span class="result-icon">🏠</span>
+            <h3>Tahmini Fiyat</h3>
+          </div>
+          <div class="result-price">${{ "{:,.0f}".format(prediction) }}</div>
+          <div class="result-confidence">
+            <div class="confidence-bar">
+              <div
+                class="confidence-fill"
+                style="width: {{ probability }}%;"
+              ></div>
+            </div>
+            <span>Güven Seviyesi: %{{ "%.1f"|format(probability) }}</span>
+          </div>
+          <div class="result-actions">
+            <a href="/predict" class="btn btn-secondary btn-sm">
+              <i class="fas fa-redo"></i> Yeni Tahmin
+            </a>
+          </div>
+        </div>
+        {% elif error %}
+        <div class="alert alert-error">
+          <i class="fas fa-exclamation-circle"></i>
+          {{ error }}
+        </div>
+        {% else %}
+        <div class="placeholder-card">
+          <div class="placeholder-icon">📋</div>
+          <h3>Formu Doldurun</h3>
+          <p>Soldaki formu doldurarak ev fiyatı tahmini alabilirsiniz.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

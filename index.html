@@ -1,0 +1,77 @@
+{% extends "base.html" %} {% block title %}Ana Sayfa - HousePrice AI{% endblock
+%} {% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>🏠 Akıllı Ev Fiyat Tahmin Sistemi</h1>
+      <p class="hero-subtitle">
+        California'daki gerçek ev verileriyle, ev fiyatlarını tahmin eden yapay
+        zeka destekli sistem
+      </p>
+      <div class="hero-buttons">
+        <a href="/predict" class="btn btn-primary">
+          <i class="fas fa-calculator"></i> Hemen Tahmin Et
+        </a>
+        <a href="/analysis" class="btn btn-secondary">
+          <i class="fas fa-chart-bar"></i> Veri Keşfi
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-number">20,640</div>
+        <div class="stat-label">Ev Verisi</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-number">8</div>
+        <div class="stat-label">Özellik Sayısı</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-number">82%</div>
+        <div class="stat-label">Model Başarısı (R²)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🧠</div>
+        <div class="stat-number">100</div>
+        <div class="stat-label">Ağaç Sayısı</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">🚀 Özellikler</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔮</div>
+        <h3>Akıllı Tahmin</h3>
+        <p>Random Forest algoritması ile doğru fiyat tahminleri</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Görselleştirme</h3>
+        <p>Veriyi anlamak için zengin grafikler ve analizler</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Mobil Uyumlu</h3>
+        <p>Her cihazda sorunsuz çalışan modern arayüz</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Hızlı</h3>
+        <p>Optimize edilmiş model ile anında sonuç</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

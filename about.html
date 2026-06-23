@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block title %}Hakkında - HousePrice AI{% endblock
+%} {% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>ℹ️ Hakkında</h1>
+    <p>HousePrice AI projesi hakkında bilgiler</p>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-card">
+        <h2>🏠 HousePrice AI Nedir?</h2>
+        <p>
+          HousePrice AI, California'daki gerçek ev verilerini kullanarak ev
+          fiyatlarını tahmin eden bir makine öğrenmesi uygulamasıdır.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h2>📊 Kullanılan Veri Seti</h2>
+        <p><strong>California Housing</strong> veri seti kullanılmıştır.</p>
+        <ul>
+          <li>📌 20,640 ev verisi</li>
+          <li>📌 8 farklı özellik</li>
+          <li>📌 1990 California nüfus sayımı</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h2>🧠 Kullanılan Model</h2>
+        <p><strong>Random Forest Regressor</strong> modeli kullanılmıştır.</p>
+        <ul>
+          <li>🌲 100 karar ağacı</li>
+          <li>📈 R²: 0.82</li>
+          <li>⚡ Tahmin süresi: ~0.5 saniye</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h2>🛠️ Teknolojiler</h2>
+        <ul>
+          <li>🐍 Python 3.11</li>
+          <li>🌶️ Flask (Web Framework)</li>
+          <li>🧠 Scikit-learn (Makine Öğrenmesi)</li>
+          <li>📊 Matplotlib & Seaborn (Görselleştirme)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %} {% block title %}Model Performansı - HousePrice AI{%
+endblock %} {% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>📈 Model Performansı</h1>
+    <p>Random Forest modelinin performans metrikleri</p>
+  </div>
+</section>
+
+<section class="performance-section">
+  <div class="container">
+    <div class="performance-grid">
+      <div class="performance-card">
+        <div class="performance-icon">📊</div>
+        <div class="performance-value">0.82</div>
+        <div class="performance-label">R² Skoru</div>
+        <div class="performance-desc">Model verinin %82'sini açıklıyor</div>
+      </div>
+
+      <div class="performance-card">
+        <div class="performance-icon">📉</div>
+        <div class="performance-value">0.25</div>
+        <div class="performance-label">MSE (Hata)</div>
+        <div class="performance-desc">Ortalama kare hatası</div>
+      </div>
+
+      <div class="performance-card">
+        <div class="performance-icon">🌲</div>
+        <div class="performance-value">100</div>
+        <div class="performance-label">Ağaç Sayısı</div>
+        <div class="performance-desc">Random Forest'teki ağaç sayısı</div>
+      </div>
+
+      <div class="performance-card">
+        <div class="performance-icon">⚡</div>
+        <div class="performance-value">~0.5s</div>
+        <div class="performance-label">Tahmin Süresi</div>
+        <div class="performance-desc">Tek bir tahmin için ortalama süre</div>
+      </div>
+    </div>
+
+    <div class="performance-comparison">
+      <h3>📊 Model Karşılaştırması</h3>
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>R²</th>
+              <th>MSE</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Random Forest</strong></td>
+              <td>0.82</td>
+              <td>0.25</td>
+              <td><span class="badge-success">✅ Seçilen</span></td>
+            </tr>
+            <tr>
+              <td>Linear Regression</td>
+              <td>0.58</td>
+              <td>0.52</td>
+              <td><span class="badge-warning">⚠️ Zayıf</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="performance-insights">
+      <h3>💡 Modelin Güçlü Yönleri</h3>
+      <ul>
+        <li>
+          ✅ <strong>Yüksek Doğruluk:</strong> R² = 0.82 ile oldukça başarılı
+        </li>
+        <li>
+          ✅ <strong>Aşırı Öğrenme Yok:</strong> Eğitim ve test doğruluğu
+          dengeli
+        </li>
+        <li>
+          ✅ <strong>Anlaşılabilir:</strong> Özellik önemi ile kararlar
+          açıklanabilir
+        </li>
+        <li>✅ <strong>Hızlı:</strong> ~0.5 saniyede tahmin</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

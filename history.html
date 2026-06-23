@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block title %}Tahmin Geçmişi - HousePrice AI{%
+endblock %} {% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>🕐 Tahmin Geçmişi</h1>
+    <p>Yaptığınız tüm tahminler</p>
+  </div>
+</section>
+
+<section class="history-section">
+  <div class="container">
+    {% if history %}
+    <div class="history-list">
+      {% for item in history|reverse %}
+      <div class="history-card">
+        <div class="history-header">
+          <span class="history-date">{{ item.date }}</span>
+          <span class="history-price"
+            >${{ "{:,.0f}".format(item.prediction) }}</span
+          >
+        </div>
+        <div class="history-details">
+          {% for key, value in item.input.items() %}
+          <span class="history-tag">
+            <strong>{{ key }}</strong>: {{ value }}
+          </span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>Henüz Tahmin Yok</h3>
+      <p>
+        İlk tahmininizi yapmak için
+        <a href="/predict">Tahmin Sayfasına</a> gidin.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

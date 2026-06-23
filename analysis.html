@@ -1,0 +1,65 @@
+{% extends "base.html" %} {% block title %}Veri Analizi - HousePrice AI{%
+endblock %} {% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>📊 Veri Analizi</h1>
+    <p>California ev verilerini keşfedin</p>
+  </div>
+</section>
+
+<section class="analysis-section">
+  <div class="container">
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <h3>📈 Özellik Korelasyonu</h3>
+        <img
+          src="{{ url_for('static', filename='images/correlation_heatmap.png') }}"
+          alt="Korelasyon Isı Haritası"
+          class="analysis-image"
+        />
+        <p class="image-caption">
+          Özellikler arasındaki ilişkiyi gösteren ısı haritası
+        </p>
+      </div>
+
+      <div class="analysis-card">
+        <h3>📊 Özellik Önemi</h3>
+        <img
+          src="{{ url_for('static', filename='images/feature_importance.png') }}"
+          alt="Özellik Önemi"
+          class="analysis-image"
+        />
+        <p class="image-caption">Hangi özellikler fiyatı en çok etkiliyor?</p>
+      </div>
+
+      <div class="analysis-card">
+        <h3>🎯 Model Performansı</h3>
+        <img
+          src="{{ url_for('static', filename='images/prediction_scatter.png') }}"
+          alt="Gerçek vs Tahmin"
+          class="analysis-image"
+        />
+        <p class="image-caption">
+          Gerçek fiyatlar ile tahmin edilen fiyatlar karşılaştırması
+        </p>
+      </div>
+    </div>
+
+    <div class="analysis-summary">
+      <h3>📋 Önemli Bulgular</h3>
+      <ul>
+        <li>
+          <strong>En önemli özellik:</strong> Medyan Gelir (MedInc) - Fiyatı en
+          çok etkileyen faktör
+        </li>
+        <li>
+          <strong>Bölgesel etki:</strong> Coğrafi konum (Latitude/Longitude)
+          fiyatı önemli ölçüde etkiler
+        </li>
+        <li><strong>Ev yaşı:</strong> Yeni evler genelde daha pahalı</li>
+        <li><strong>Oda sayısı:</strong> Daha fazla oda fiyatı artırır</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
